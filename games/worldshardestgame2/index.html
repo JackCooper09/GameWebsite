@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en-us">
+  <head>
+    <script language="javascript" src="/js/main.js" type="text/javascript"></script>
+    <meta name="robots" content="index" />
+    <link rel="stylesheet" type="text/css" href="css/style.css" />
+    <meta name="viewport" content="width = device-width, initial-scale = 1.0, minimum-scale = 1, maximum-scale = 1, user-scalable = no, style='width:120%'" />
+    <script language="javascript" src="js/jquery.min.js" type="text/javascript"></script>
+    <script language="javascript" src="js/jquery.hotkeys.js" type="text/javascript"></script>
+    <script language="javascript" src="js/key_status.js" type="text/javascript"></script>
+    <script language="javascript" src="js/vars.js" type="text/javascript"></script>
+    <script language="javascript" src="js/sounds.js" type="text/javascript"></script>
+    <script language="javascript" src="js/colors.js" type="text/javascript"></script>
+    <script language="javascript" src="js/canvas.js" type="text/javascript"></script>
+    <script language="javascript" src="js/timer.js" type="text/javascript"></script>
+    <script language="javascript" src="js/border.js" type="text/javascript"></script>
+    <script language="javascript" src="js/mobile_controls.js" type="text/javascript"></script>
+    <script language="javascript" src="js/walls.js" type="text/javascript"></script>
+    <script language="javascript" src="js/enemy.js" type="text/javascript"></script>
+    <script language="javascript" src="js/checkpoint.js" type="text/javascript"></script>
+    <script language="javascript" src="js/coins.js" type="text/javascript"></script>
+    <script language="javascript" src="js/keys.js" type="text/javascript"></script>
+    <script language="javascript" src="js/doors.js" type="text/javascript"></script>
+    <script language="javascript" src="js/player.js" type="text/javascript"></script>
+    <script language="javascript" src="js/instructions.js" type="text/javascript"></script>
+    <script language="javascript" src="js/intermission.js" type="text/javascript"></script>
+    <script language="javascript" src="js/buttons.js" type="text/javascript"></script>
+    <script language="javascript" src="js/mouse.js" type="text/javascript"></script>
+    <script language="javascript" src="js/bars.js" type="text/javascript"></script>
+    <script language="javascript" src="js/main_menu.js" type="text/javascript"></script>
+    <script language="javascript" src="js/level_select.js" type="text/javascript"></script>
+    <script language="javascript" src="js/finish.js" type="text/javascript"></script>
+    <script language="javascript" src="js/ingame_menu.js" type="text/javascript"></script>
+    <script language="javascript" src="js/preloader.js" type="text/javascript"></script>
+    <script language="javascript" src="js/hotkeys.js" type="text/javascript"></script>
+    <link rel="icon" href="the-worlds-hardest-game-2.jpg">
+    <title>WHG2 | </title>
+
+    <style type="text/css">
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html, body {
+        width: 100%;
+        height: 100%;
+        padding: 0;
+        margin: 0;
+        overflow: hidden;
+      }
+
+      .no-select {
+        -webkit-touch-callout: none; /* iOS Safari */
+        -webkit-user-select: none; /* Safari */
+        -khtml-user-select: none; /* Konqueror HTML */
+        -moz-user-select: none; /* Old versions of Firefox */
+        -ms-user-select: none; /* Internet Explorer/Edge */
+        user-select: none; /* Non-prefixed version, currently supported by Chrome, Edge, Opera and Firefox */
+      }
+
+      .game-controls {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        padding: 15px;
+        text-align: center;
+        background: #333;
+        display: flex;
+        gap: 10px;
+        justify-content: center;
+        flex-wrap: wrap;
+        z-index: 10000;
+      }
+
+      .game-controls button {
+        padding: 10px 15px;
+        background-color: #667eea;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        font-size: 14px;
+        transition: background-color 0.3s;
+      }
+
+      .game-controls button:hover {
+        background-color: #764ba2;
+      }
+
+      .fullscreen-btn {
+        background-color: #9b59b6 !important;
+      }
+
+      .fullscreen-btn:hover {
+        background-color: #8e44ad !important;
+      }
+
+      .back-btn {
+        background-color: #e74c3c !important;
+      }
+
+      .back-btn:hover {
+        background-color: #c0392b !important;
+      }
+
+      body.fullscreen-mode {
+        margin: 0;
+        padding: 0;
+        overflow: hidden;
+        width: 100vw;
+        height: 100vh;
+      }
+
+      body.fullscreen-mode .game-controls {
+        display: none !important;
+      }
+    </style>
+
+    <script type="text/javascript">
+      setTimeout(function () {
+        if (document.getElementsByTagName("canvas").length) {
+          document.getElementsByTagName("body")[0].classList.add("no-select");
+        }
+      }, 2000);
+    </script>
+  </head>
+
+  <body>
+    <div class="game-controls">
+      <button onclick="toggleFullscreen()" class="fullscreen-btn">⛶ Fullscreen</button>
+      <a href="../../index.html"><button class="back-btn">← Back to Menu</button></a>
+    </div>
+    <script language="javascript" src="js/main.js" type="text/javascript"></script>
+
+    <script>
+      let isFullscreen = false;
+
+      function toggleFullscreen() {
+        const elem = document.documentElement;
+        
+        if (!isFullscreen) {
+          // Enter fullscreen
+          if (elem.requestFullscreen) {
+            elem.requestFullscreen().catch(err => console.log('Fullscreen request failed:', err));
+          } else if (elem.webkitRequestFullscreen) {
+            elem.webkitRequestFullscreen();
+          } else if (elem.mozRequestFullScreen) {
+            elem.mozRequestFullScreen();
+          } else if (elem.msRequestFullscreen) {
+            elem.msRequestFullscreen();
+          }
+          document.body.classList.add('fullscreen-mode');
+          isFullscreen = true;
+        } else {
+          // Exit fullscreen
+          if (document.exitFullscreen) {
+            document.exitFullscreen();
+          } else if (document.webkitExitFullscreen) {
+            document.webkitExitFullscreen();
+          } else if (document.mozCancelFullScreen) {
+            document.mozCancelFullScreen();
+          } else if (document.msExitFullscreen) {
+            document.msExitFullscreen();
+          }
+          document.body.classList.remove('fullscreen-mode');
+          isFullscreen = false;
+        }
+      }
+
+      // Handle fullscreen state changes
+      document.addEventListener('fullscreenchange', () => {
+        if (!document.fullscreenElement && isFullscreen) {
+          document.body.classList.remove('fullscreen-mode');
+          isFullscreen = false;
+        }
+      });
+
+      document.addEventListener('webkitfullscreenchange', () => {
+        if (!document.webkitFullscreenElement && isFullscreen) {
+          document.body.classList.remove('fullscreen-mode');
+          isFullscreen = false;
+        }
+      });
+    </script>
+
+      <script>
+      function fnSendMsg(evt) {
+        window.parent.postMessage("keypress-from-game", "*");
+      }
+      document.body.addEventListener("click", function (event) {
+        fnSendMsg(event);
+      });
+      document.addEventListener("keypress", function (event) {
+        fnSendMsg(event);
+      });
+      document.addEventListener("keydown", function (e) {
+        fnSendMsg(event);
+      });
+      document.addEventListener("keyup", function (e) {
+        fnSendMsg(event);
+      });
+    </script>
+  </body>
+</html>
